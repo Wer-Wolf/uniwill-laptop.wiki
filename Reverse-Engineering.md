@@ -27,7 +27,7 @@ The `Data` argument holds the following information (starting with the least sig
 
 You can interact with the WMI interface using the powershell (needs admin privileges):
 
-    > $obj = Get-CimInstance -Namespace root/wmi -ClassName AcpiTest_MULong
+    > $obj = Get-CimInstance -Namespace root/wmi -ClassName AcpiTest_MULong | Select-Object -First 1
     > Invoke-CimMethod -InputObject $obj -MethodName GetSetULong -Arguments @{Data = 0x000001000000ABCD}
 
 In the above case, we issue a read command for address `0xABCD`. The value for the `Data` argument thus
